@@ -300,7 +300,7 @@
   :root { --sem-verde: #137a38; --sem-naranja: #b45309; --sem-rojo: #b42318; }
   .stats-row.cinco { grid-template-columns: repeat(5, 1fr); }
   .stat-card.plain .stat-sub .sub-line { flex-basis: 100%; font-size: 12.5px; line-height: 1.4; }
-  .semaforo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 10px; }
+  .semaforo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-top: 10px; }
   .sem-card { position: relative; display: flex; flex-direction: column; padding: 26px 20px 18px; border: 1px solid var(--border-soft); border-radius: 20px; background: var(--surface); overflow: hidden; box-shadow: 0 10px 24px -14px rgba(20, 28, 40, .28); }
   .sem-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--sem-color, var(--border)); }
   .sem-card.verde { --sem-color: var(--sem-verde); --sem-tint: rgba(19,122,56,.12); --sem-ink: #0f6a31; }
@@ -585,7 +585,7 @@
         <div class="panel-icon" id="iconSemaforo"></div>
         <div class="panel-title"><h2>Semáforo comercial</h2><p class="panel-sub">Qué tan cerca está el periodo de la meta de cada indicador</p></div>
       </div>
-      <p class="help">Cada semáforo toma su cifra del tablero correspondiente de las otras pestañas. Leads recibidos: leads de campañas contra la meta mensual por embudo (suma de las metas de la tabla de Leads recibidos). Verde: 90% de la meta o más; naranja: de 70% a menos de 90%; rojo: menos de 70%. Tiempos de respuesta: promedio en horario laboral de los leads entrantes; verde hasta 15 min, naranja de 16 a 30 min, rojo 31 min o más. Volumen de llamadas: total de llamadas del periodo; verde 1,000 o más, naranja de 900 a 999, rojo menos de 900. Número de seguimientos: promedio de seguimientos (mensajes o llamadas en días distintos) por lead evaluado en el tablero Seguimiento en la primera semana; verde 5 o más, naranja 4 (hasta 4.9), rojo menos de 4. Las metas y los umbrales de llamadas son mensuales: si el periodo no es un mes completo se ajustan proporcionalmente a los días elegidos.</p>
+      <p class="help">Cada semáforo toma su cifra del tablero correspondiente de las otras pestañas. Leads recibidos: leads de campañas contra la meta mensual por embudo (suma de las metas de la tabla de Leads recibidos). Verde: 90% de la meta o más; naranja: de 70% a menos de 90%; rojo: menos de 70%. Tiempos de respuesta: promedio en horario laboral de los leads entrantes; verde hasta 15 min, naranja de 16 a 30 min, rojo 31 min o más. Leads atendidos en los primeros 5 minutos: porcentaje de los leads entrantes cuya primera atención llegó dentro de los primeros 5 minutos hábiles (el mismo "En 5 min" de Tiempos de respuesta); verde 90% o más, naranja de 70% a 89%, rojo menos de 70%. Volumen de llamadas: total de llamadas del periodo; verde 1,000 o más, naranja de 900 a 999, rojo menos de 900. Número de seguimientos: promedio de seguimientos (mensajes o llamadas en días distintos) por lead evaluado en el tablero Seguimiento en la primera semana; verde 5 o más, naranja 4 (hasta 4.9), rojo menos de 4. Las metas y los umbrales de llamadas son mensuales: si el periodo no es un mes completo se ajustan proporcionalmente a los días elegidos.</p>
       <div class="semaforo-grid" id="semaforoGrid"></div>
     </div>
     <div class="resumen-grid">
@@ -3159,6 +3159,7 @@ const SEM_UMBRALES = {
   tiempo:       { verde: 15,   naranja: 30 },     // minutos (promedio en horario laboral); menos es mejor
   llamadas:     { verde: 1000, naranja: 900 },    // llamadas por mes
   seguimientos: { verde: 5,    naranja: 4 },      // seguimientos promedio por lead
+  atendidos5:   { verde: 90,   naranja: 70 },     // % de leads atendidos en los primeros 5 min (horario laboral)
 };
 function nivelMayor(v, verde, naranja) { return v >= verde ? 'verde' : (v >= naranja ? 'naranja' : 'rojo'); }
 function nivelMenor(v, verde, naranja) { return v <= verde ? 'verde' : (v <= naranja ? 'naranja' : 'rojo'); }
@@ -3249,6 +3250,24 @@ function pintarSemaforo() {
         valor: nMx(min) + '<small>min</small>',
         detalle: 'Promedio en horario laboral · ' + nMx(r.contactados) + ' de ' + nMx(r.entrantes) + ' leads entrantes contactados.',
         regla: reglaT, tab: 'ejecucion', panel: 'respTimesPanel',
+      }));
+    }
+  }
+
+  // 2b) Leads atendidos en los primeros 5 minutos (porcentaje de los leads entrantes)
+  const reglaA = 'Verde: 90% o más · Naranja: 70% a 89% · Rojo: menos de 70%';
+  if (!RES.resp) tarjetas.push(semCargando('Leads atendidos en 5 min', reglaA, 'ejecucion', 'respTimesPanel'));
+  else {
+    const r = resumenTiempos(RES.resp);
+    if (r.pctOk == null || !r.entrantes) tarjetas.push(semCargando('Leads atendidos en 5 min', reglaA, 'ejecucion', 'respTimesPanel', 'Sin leads entrantes en este periodo.'));
+    else {
+      const ok = Math.round(r.pctOk * 10) / 10;
+      const atendidos = Math.round(r.entrantes * ok / 100);
+      tarjetas.push(semCard({
+        nombre: 'Leads atendidos en los primeros 5 minutos', nivel: nivelMayor(ok, U.atendidos5.verde, U.atendidos5.naranja),
+        valor: fmtPct1(ok) + '<small>%</small>',
+        detalle: nMx(atendidos) + ' de ' + nMx(r.entrantes) + ' leads entrantes recibieron su primera atención dentro de los primeros 5 minutos hábiles.',
+        regla: reglaA, tab: 'ejecucion', panel: 'respTimesPanel',
       }));
     }
   }
