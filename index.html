@@ -575,6 +575,7 @@
       <button type="button" class="tab" role="tab" id="tabBtn-resumen" aria-controls="tab-resumen" aria-selected="true" data-tab="resumen">Resumen</button>
       <button type="button" class="tab" role="tab" id="tabBtn-leads" aria-controls="tab-leads" aria-selected="false" tabindex="-1" data-tab="leads">Leads recibidos</button>
       <button type="button" class="tab" role="tab" id="tabBtn-ejecucion" aria-controls="tab-ejecucion" aria-selected="false" tabindex="-1" data-tab="ejecucion">Ejecución comercial</button>
+      <button type="button" class="tab" role="tab" id="tabBtn-productividad" aria-controls="tab-productividad" aria-selected="false" tabindex="-1" data-tab="productividad">Productividad</button>
       <button type="button" class="tab" role="tab" id="tabBtn-oportunidades" aria-controls="tab-oportunidades" aria-selected="false" tabindex="-1" data-tab="oportunidades">Oportunidades</button>
       <button type="button" class="tab" role="tab" id="tabBtn-ventas" aria-controls="tab-ventas" aria-selected="false" tabindex="-1" data-tab="ventas">Ventas</button>
       <button type="button" class="tab" role="tab" id="tabBtn-tendencias" aria-controls="tab-tendencias" aria-selected="false" tabindex="-1" data-tab="tendencias">Comparativos</button>
@@ -585,7 +586,7 @@
         <div class="panel-icon" id="iconSemaforo"></div>
         <div class="panel-title"><h2>Semáforo comercial</h2><p class="panel-sub">Qué tan cerca está el periodo de la meta de cada indicador</p></div>
       </div>
-      <p class="help">Cada semáforo toma su cifra del tablero correspondiente de las otras pestañas. Leads recibidos: leads de campañas contra la meta mensual por embudo (suma de las metas de la tabla de Leads recibidos). Verde: 90% de la meta o más; naranja: de 70% a menos de 90%; rojo: menos de 70%. Tiempos de respuesta: promedio en horario laboral de los leads entrantes; verde hasta 15 min, naranja de 16 a 30 min, rojo 31 min o más. Leads atendidos en los primeros 5 minutos: porcentaje de los leads entrantes cuya primera atención llegó dentro de los primeros 5 minutos hábiles (el mismo "En 5 min" de Tiempos de respuesta); verde 90% o más, naranja de 70% a 89%, rojo menos de 70%. Volumen de llamadas: total de llamadas del periodo; verde 1,000 o más, naranja de 900 a 999, rojo menos de 900. Número de seguimientos: promedio de seguimientos (mensajes o llamadas en días distintos) por lead evaluado en el tablero Seguimiento en la primera semana; verde 5 o más, naranja 4 (hasta 4.9), rojo menos de 4. Las metas y los umbrales de llamadas son mensuales: si el periodo no es un mes completo se ajustan proporcionalmente a los días elegidos.</p>
+      <p class="help">Cada semáforo toma su cifra del tablero correspondiente de las otras pestañas. Leads recibidos: leads de campañas contra la meta mensual por embudo (suma de las metas de la tabla de Leads recibidos). Verde: 90% de la meta o más; naranja: de 70% a menos de 90%; rojo: menos de 70%. Tiempos de respuesta: promedio en horario laboral de los leads entrantes; verde hasta 15 min, naranja de 16 a 30 min, rojo 31 min o más. Leads atendidos en los primeros 5 minutos: porcentaje de los leads entrantes cuya primera atención llegó dentro de los primeros 5 minutos hábiles (el mismo "En 5 min" de Tiempos de respuesta); verde 90% o más, naranja de 70% a 89%, rojo menos de 70%. Volumen de llamadas: total de llamadas del periodo; verde 900 o más, naranja de 800 a 899, rojo menos de 800. Número de seguimientos: promedio de seguimientos (mensajes o llamadas en días distintos) por lead evaluado en el tablero Seguimiento en la primera semana; verde 5 o más, naranja 4 (hasta 4.9), rojo menos de 4. Las metas y los umbrales de llamadas son mensuales: si el periodo no es un mes completo se ajustan proporcionalmente a los días elegidos.</p>
       <div class="semaforo-grid" id="semaforoGrid"></div>
     </div>
     <div class="resumen-grid">
@@ -714,16 +715,29 @@
       <div id="resultsTable"></div>
       <details><summary>JSON crudo</summary><pre id="rawJson"></pre></details>
     </div>
+    </section>
+    <section class="tabpanel" role="tabpanel" id="tab-productividad" aria-labelledby="tabBtn-productividad" hidden>
     <div class="panel" id="callsPanel" style="display:none;">
       <div class="panel-head">
         <div class="panel-icon" id="iconLlamadas"></div>
         <h2>Volumen de llamadas por asesor</h2>
       </div>
-      <p class="help"><b style="color:var(--ink-soft)">Objetivo: 800 mensuales</b><br>Llamadas entrantes y salientes registradas en Kommo en el rango de fechas, agrupadas por quién realizó/registró la llamada vía Twilio. Llamadas por lead: promedio de llamadas salientes que recibe cada lead al que se llamó en el periodo (la llamada registrada en un contacto cuenta al lead más reciente de ese contacto, de preferencia uno abierto).</p>
+      <p class="help"><b style="color:var(--ink-soft)">Objetivo: 900 mensuales</b><br>Llamadas entrantes y salientes registradas en Kommo en el rango de fechas, agrupadas por quién realizó/registró la llamada vía Twilio. Llamadas por lead: promedio de llamadas salientes que recibe cada lead al que se llamó en el periodo (la llamada registrada en un contacto cuenta al lead más reciente de ese contacto, de preferencia uno abierto).</p>
       <div id="callsStats"></div>
       <div id="callsTableCreador"></div>
       <div class="help" id="callsNota" style="margin-top:10px;"></div>
       <details><summary>JSON crudo</summary><pre id="rawJsonCalls"></pre></details>
+    </div>
+    <div class="panel" id="waPanel">
+      <div class="panel-head">
+        <div class="panel-icon" id="iconWa"></div>
+        <h2>Volumen de mensajes salientes de WhatsApp</h2>
+      </div>
+      <p class="help">Mensajes de WhatsApp enviados en el rango de fechas, registrados en Kommo: WhatsApp Lite (teléfono vinculado) y WhatsApp Business API. Se agrupan por quien los envió desde Kommo. Los escritos directamente en el teléfono y los de bots, plantillas o envíos masivos no traen usuario en Kommo, por eso van en filas aparte. Respeta el filtro de agentes; no el de embudos ni el de etiquetas.</p>
+      <div id="waStats"></div>
+      <div id="waTabla"></div>
+      <div class="help" id="waNota" style="margin-top:10px;"></div>
+      <details><summary>JSON crudo</summary><pre id="rawJsonWa"></pre></details>
     </div>
     </section>
     <section class="tabpanel" role="tabpanel" id="tab-oportunidades" aria-labelledby="tabBtn-oportunidades" hidden>
@@ -870,6 +884,7 @@ paintIcon('iconComparativaParcial', 'trendingUp', 'var(--c-neutral)');
 paintIcon('iconVentasSemestre', 'barChart', 'var(--c-positive)');
 paintIcon('iconLeadsEntrantesSemestre', 'layers', 'var(--c-neutral)');
 paintIcon('iconLlamadas', 'phone', 'var(--ink-soft)');
+paintIcon('iconWa', 'arrowUpRight', 'var(--ink-soft)');
 paintIcon('iconProtocolo', 'checkCircle', 'var(--ink-soft)');
 paintIcon('iconSemana', 'users', 'var(--ink-soft)');
 paintIcon('iconTiempos', 'zap', 'var(--ink-soft)');
@@ -1248,6 +1263,7 @@ els.btnGenerar.addEventListener('click', async () => {
     const filtrosSemestre = { pipelineIds, agentIds, tagIds };
     const tareas = [
       cargarLeadsCampanas(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
+      cargarMensajesWa(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
       cargarGanados(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
       cargarLeadsVivos(filtrosSemestre),
       cargarProtocolo(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
@@ -2120,7 +2136,7 @@ function renderLlamadas(payload) {
   const hayDuracionEfectivas = agentes.some(a => a.duracion_efectivas_segundos != null);
   const promLlamadaEfectiva = hayDuracionEfectivas && totales.efectivas > 0 ? totales.duracion_efectivas / totales.efectivas : null;
   const pctEfectivo = totales.salientes > 0 ? Math.round((totales.efectivas / totales.salientes) * 100) : 0;
-  const METAS_LLAMADAS_MENSUAL = 800;
+  const METAS_LLAMADAS_MENSUAL = 900;
   const pctMetaLlamadas = Math.round((totales.total / METAS_LLAMADAS_MENSUAL) * 100);
 
   els.callsStats.innerHTML = '<div class="stats-row">' +
@@ -2136,6 +2152,62 @@ function renderLlamadas(payload) {
 
   els.callsTableCreador.innerHTML = tablaAgentes(agentes);
   els.callsNota.textContent = payload.nota_metodologica || '';
+}
+
+/* ============================== RENDER: Mensajes salientes de WhatsApp ============================== */
+async function cargarMensajesWa(filtros, desde, hasta) {
+  const stats = document.getElementById('waStats');
+  const tabla = document.getElementById('waTabla');
+  stats.innerHTML = '';
+  tabla.innerHTML = '<div class="empty loading"><span class="spinner" aria-hidden="true"></span>Cargando…</div>';
+  document.getElementById('waNota').textContent = '';
+  try {
+    const data = await callWebhook({ type: 'wa_messages', date_from: desde, date_to: hasta, agent_ids: filtros.agentIds });
+    renderMensajesWa(extractPayload(data, 'por_remitente'));
+    document.getElementById('rawJsonWa').textContent = JSON.stringify(data, null, 2);
+  } catch (err) {
+    tabla.innerHTML = '<div class="empty">No se pudieron cargar los mensajes de WhatsApp: ' + err.message + '</div>';
+    console.error(err);
+  }
+}
+function renderMensajesWa(payload) {
+  const t = payload.totales;
+  const n = v => v.toLocaleString('es-MX');
+  const filas = [...(payload.por_remitente || [])].sort((a, b) => (a.agent_id ? 0 : 1) - (b.agent_id ? 0 : 1) || b.total - a.total);
+  const nombre = f => f.agent_id ? nombreAgente(f.agent_id) : f.clave === 'sin_api' ? 'Automáticos y masivos (API, sin usuario)' : 'Teléfono o bot (WhatsApp Lite, sin usuario)';
+  const porConv = t.conversaciones ? (t.total / t.conversaciones).toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '—';
+
+  document.getElementById('waStats').innerHTML = '<div class="stats-row">' +
+    statCard('arrowUpRight', 'var(--ink-soft)', 'Mensajes salientes', n(t.total), n(t.lite) + ' por WhatsApp Lite · ' + n(t.api) + ' por API') +
+    statCard('users', 'var(--c-positive)', 'Enviados por asesores', n(t.de_usuarios), pct(t.de_usuarios, t.total) + ' del total, desde Kommo') +
+    statCard('phone', 'var(--ink-soft)', 'Teléfono o bot', n(t.sin_usuario_lite), 'WhatsApp Lite sin usuario') +
+    statCard('clock', 'var(--ink-soft)', 'Automáticos y masivos', n(t.sin_usuario_api), 'API sin usuario') +
+    statCard('checkCircle', 'var(--ink-soft)', 'Conversaciones', n(t.conversaciones), porConv + ' mensajes por conversación') +
+    '</div>';
+
+  document.getElementById('waTabla').innerHTML = !filas.length ? '<div class="empty">Sin mensajes de WhatsApp en este periodo.</div>' : `
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Enviado por</th><th class="num">WhatsApp Lite</th><th class="num">API</th><th class="num">Total</th><th class="num">Conversaciones</th></tr></thead>
+      <tbody>${filas.map(f => `
+        <tr>
+          <td><span class="person-cell">${f.agent_id ? avatarHtml(nombre(f)) : ''}${nombre(f)}</span></td>
+          <td class="num">${n(f.lite)}</td>
+          <td class="num">${n(f.api)}</td>
+          <td class="num">${n(f.total)}</td>
+          <td class="num">${n(f.conversaciones)}</td>
+        </tr>`).join('')}
+        <tr class="totales">
+          <td>Total</td>
+          <td class="num">${n(t.lite)}</td>
+          <td class="num">${n(t.api)}</td>
+          <td class="num">${n(t.total)}</td>
+          <td class="num">${n(t.conversaciones)}</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>`;
+  document.getElementById('waNota').textContent = (payload.incompleto ? 'Aviso: el periodo tiene demasiados mensajes y el conteo quedó incompleto; elige un rango más corto. ' : '') + (payload.nota_metodologica || '');
 }
 
 /* ============================== RENDER: Tiempos de respuesta ============================== */
@@ -3157,7 +3229,7 @@ function mesesEquivalentes(desde, hasta) {
 const SEM_UMBRALES = {
   leads:        { verde: 0.90, naranja: 0.70 },   // % de la meta del periodo
   tiempo:       { verde: 15,   naranja: 30 },     // minutos (promedio en horario laboral); menos es mejor
-  llamadas:     { verde: 1000, naranja: 900 },    // llamadas por mes
+  llamadas:     { verde: 900, naranja: 800 },    // llamadas por mes
   seguimientos: { verde: 5,    naranja: 4 },      // seguimientos promedio por lead
   atendidos5:   { verde: 90,   naranja: 70 },     // % de leads atendidos en los primeros 5 min (horario laboral)
 };
@@ -3273,8 +3345,8 @@ function pintarSemaforo() {
   }
 
   // 3) Volumen de llamadas (total del periodo)
-  const reglaL = 'Verde: 1,000 llamadas o más · Naranja: 900 a 999 · Rojo: menos de 900 (por mes)';
-  if (!RES.calls) tarjetas.push(semCargando('Volumen de llamadas', reglaL, 'ejecucion', 'callsPanel'));
+  const reglaL = 'Verde: 900 llamadas o más · Naranja: 800 a 899 · Rojo: menos de 800 (por mes)';
+  if (!RES.calls) tarjetas.push(semCargando('Volumen de llamadas', reglaL, 'productividad', 'callsPanel'));
   else {
     const total = Object.values(RES.calls.por_creador || {}).reduce((s, a) => s + (a.total || 0), 0);
     const verde = U.llamadas.verde * m, naranja = U.llamadas.naranja * m;
@@ -3282,7 +3354,7 @@ function pintarSemaforo() {
       nombre: 'Volumen de llamadas', nivel: nivelMayor(total, Math.round(verde), Math.round(naranja)),
       valor: nMx(total) + '<small>llamadas</small>',
       detalle: Math.abs(m - 1) > 0.01 ? 'Umbrales ajustados a los días del periodo: verde desde ' + nMx(verde) + ', naranja desde ' + nMx(naranja) + '.' : 'Entrantes y salientes de todos los asesores.',
-      regla: reglaL, tab: 'ejecucion', panel: 'callsPanel',
+      regla: reglaL, tab: 'productividad', panel: 'callsPanel',
     }));
   }
 
