@@ -579,6 +579,7 @@
       <button type="button" class="tab" role="tab" id="tabBtn-oportunidades" aria-controls="tab-oportunidades" aria-selected="false" tabindex="-1" data-tab="oportunidades">Oportunidades</button>
       <button type="button" class="tab" role="tab" id="tabBtn-ventas" aria-controls="tab-ventas" aria-selected="false" tabindex="-1" data-tab="ventas">Ventas</button>
       <button type="button" class="tab" role="tab" id="tabBtn-tendencias" aria-controls="tab-tendencias" aria-selected="false" tabindex="-1" data-tab="tendencias">Comparativos</button>
+      <button type="button" class="tab" role="tab" id="tabBtn-iteraciones" aria-controls="tab-iteraciones" aria-selected="false" tabindex="-1" data-tab="iteraciones">Iteraciones</button>
     </div>
     <section class="tabpanel" role="tabpanel" id="tab-resumen" aria-labelledby="tabBtn-resumen">
     <div class="panel" id="semaforoPanel">
@@ -824,6 +825,25 @@
       </div>
     </div>
     </section>
+    <section class="tabpanel" role="tabpanel" id="tab-iteraciones" aria-labelledby="tabBtn-iteraciones" hidden>
+    <div class="panel" id="dmsPanel">
+      <div class="panel-head">
+        <div class="panel-icon" id="iconDms"></div>
+        <div class="panel-title"><h2>Coaching: leads con etiqueta DMS</h2><p class="panel-sub">Prospectos donde el director encontró áreas de oportunidad, para reforzar en las sesiones de coaching.</p></div>
+      </div>
+      <p class="help">Todos los leads que hoy tienen la etiqueta DMS en Kommo. Es una foto de hoy: no depende del rango de fechas. Respeta los filtros de embudos y agentes. Los más recientes en modificarse aparecen primero.</p>
+      <div id="dmsTabla"></div>
+    </div>
+    <div class="panel" id="incidenciasPanel">
+      <div class="panel-head">
+        <div class="panel-icon" id="iconIncidencias"></div>
+        <div class="panel-title"><h2>Incidencia-gerente</h2><p class="panel-sub">Leads donde Aristóteles no hizo una auditoría precisa, para corregir el criterio.</p></div>
+      </div>
+      <p class="help">Todos los leads que hoy tienen la etiqueta incidencia-gerente en Kommo, con lo anotado en el campo Incidencias Aristóteles del lead. Es una foto de hoy: no depende del rango de fechas. Respeta los filtros de embudos y agentes.</p>
+      <div id="incidenciasTabla"></div>
+      <details><summary>JSON crudo</summary><pre id="rawJsonIteraciones"></pre></details>
+    </div>
+    </section>
   </div>
 
 </div>
@@ -886,6 +906,8 @@ paintIcon('iconVentasSemestre', 'barChart', 'var(--c-positive)');
 paintIcon('iconLeadsEntrantesSemestre', 'layers', 'var(--c-neutral)');
 paintIcon('iconLlamadas', 'phone', 'var(--ink-soft)');
 paintIcon('iconWa', 'arrowUpRight', 'var(--ink-soft)');
+paintIcon('iconDms', 'users', 'var(--ink-soft)');
+paintIcon('iconIncidencias', 'target', 'var(--ink-soft)');
 paintIcon('iconProtocolo', 'checkCircle', 'var(--ink-soft)');
 paintIcon('iconSemana', 'users', 'var(--ink-soft)');
 paintIcon('iconTiempos', 'zap', 'var(--ink-soft)');
@@ -1266,6 +1288,7 @@ els.btnGenerar.addEventListener('click', async () => {
     setStatus('Tableros principales listos · cargando Actividad diaria…', 'pending');
     await cargarMensajesWa(filtrosSemestre, els.dateFrom.value, els.dateTo.value);
     const tareas = [
+      cargarIteraciones(filtrosSemestre),
       cargarLeadsCampanas(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
       cargarGanados(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
       cargarLeadsVivos(filtrosSemestre),
@@ -2259,6 +2282,45 @@ function renderActividadDiaria(payload) {
       </tbody>
     </table>
     </div>`);
+}
+
+/* ============================== RENDER: Iteraciones (coaching DMS e incidencia-gerente) ============================== */
+async function cargarIteraciones(filtros) {
+  const tablas = [document.getElementById('dmsTabla'), document.getElementById('incidenciasTabla')];
+  tablas.forEach(t => { t.innerHTML = '<div class="empty loading"><span class="spinner" aria-hidden="true"></span>Cargando…</div>'; });
+  try {
+    const data = await callWebhook({ type: 'iterations', pipeline_ids: filtros.pipelineIds, agent_ids: filtros.agentIds });
+    const payload = extractPayload(data, 'incidencias');
+    tablas[0].innerHTML = tablaIteraciones(payload.dms || [], false);
+    tablas[1].innerHTML = tablaIteraciones(payload.incidencias || [], true);
+    document.getElementById('rawJsonIteraciones').textContent = JSON.stringify(data, null, 2);
+  } catch (err) {
+    tablas.forEach(t => { t.innerHTML = '<div class="empty">No se pudo cargar la lista: ' + escHtml(err.message) + '</div>'; });
+    console.error(err);
+  }
+}
+function tablaIteraciones(leads, conIncidencia) {
+  if (!leads.length) return '<div class="empty">No hay leads con la etiqueta ' + (conIncidencia ? 'incidencia-gerente' : 'DMS') + ' con estos filtros.</div>';
+  const filas = leads.map(l => {
+    const responsable = nombreAgente(l.responsible_user_id);
+    const incidencia = !conIncidencia ? '' : '<td style="white-space:normal; min-width:260px;">' + (l.incidencia ? escHtml(l.incidencia) : '<span style="color:var(--ink-soft)">Sin describir</span>') + '</td>';
+    return `
+    <tr>
+      <td>${leadLinkHtml(l.lead_id, escHtml(l.nombre))}${l.contacto ? '<span class="person-email" style="display:block">' + escHtml(l.contacto) + '</span>' : ''}</td>
+      ${incidencia}
+      <td>${embudoPillHtml(escHtml(l.embudo))}</td>
+      <td>${escHtml(l.etapa)}</td>
+      <td class="nw"><span class="person-cell">${avatarHtml(responsable)}${escHtml(responsable)}</span></td>
+      <td class="num nw">${fmtFechaHoraMx(l.creado_ts)}</td>
+    </tr>`;
+  }).join('');
+  return '<p class="help" style="margin:4px 0 8px;"><b style="color:var(--ink-soft)">' + leads.length + (leads.length === 1 ? ' lead' : ' leads') + '</b></p>' + `
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Lead</th>${conIncidencia ? '<th>Incidencia Aristóteles</th>' : ''}<th>Embudo</th><th>Etapa actual</th><th>Responsable</th><th class="num">Creado</th></tr></thead>
+      <tbody>${filas}</tbody>
+    </table>
+    </div>`;
 }
 
 /* ============================== RENDER: Tiempos de respuesta ============================== */
