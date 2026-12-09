@@ -578,7 +578,6 @@
       <button type="button" class="tab" role="tab" id="tabBtn-productividad" aria-controls="tab-productividad" aria-selected="false" tabindex="-1" data-tab="productividad">Productividad</button>
       <button type="button" class="tab" role="tab" id="tabBtn-oportunidades" aria-controls="tab-oportunidades" aria-selected="false" tabindex="-1" data-tab="oportunidades">Oportunidades</button>
       <button type="button" class="tab" role="tab" id="tabBtn-ventas" aria-controls="tab-ventas" aria-selected="false" tabindex="-1" data-tab="ventas">Ventas</button>
-      <button type="button" class="tab" role="tab" id="tabBtn-tendencias" aria-controls="tab-tendencias" aria-selected="false" tabindex="-1" data-tab="tendencias">Comparativos</button>
       <button type="button" class="tab" role="tab" id="tabBtn-iteraciones" aria-controls="tab-iteraciones" aria-selected="false" tabindex="-1" data-tab="iteraciones">Iteraciones</button>
     </div>
     <section class="tabpanel" role="tabpanel" id="tab-resumen" aria-labelledby="tabBtn-resumen">
@@ -789,8 +788,6 @@
       </div>
       <div id="ganadosDetalleTable"></div>
     </div>
-    </section>
-    <section class="tabpanel" role="tabpanel" id="tab-tendencias" aria-labelledby="tabBtn-tendencias" hidden>
     <div class="panel">
       <div class="panel-head">
         <div class="panel-icon" id="iconComparativaParcial"></div>
@@ -3616,7 +3613,7 @@ paintIcon('iconEmbudoPeriodo', 'barChart', 'var(--ink-soft)');
 paintIcon('iconResumenConv', 'layers', 'var(--ink-soft)');
 
 
-/* ---- Pestañas del reporte (Resumen / Leads / Ejecución comercial / Oportunidades / Ventas / Comparativos) ---- */
+/* ---- Pestañas del reporte (Resumen / Leads / Ejecución comercial / Productividad / Oportunidades / Ventas / Iteraciones) ---- */
 (function iniciarPestanas() {
   const barra = document.getElementById('tabsBar');
   const tabs = [...barra.querySelectorAll('[role="tab"]')];
