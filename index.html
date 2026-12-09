@@ -213,6 +213,33 @@
   .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-faint); flex-shrink: 0; }
   .chip:has(input:checked) .chip-dot { background: var(--ink); }
   #tagChecks.chips { max-height: 150px; overflow-y: auto; padding: 2px; }
+  #pipelineChecks.chips, #agentChecks.chips { max-height: 240px; overflow-y: auto; padding: 2px; }
+  .filtros-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 32px; margin-top: 4px; }
+  .filtro-titulo { font-family: var(--display); font-size: 14px; font-weight: 600; color: var(--ink); margin: 0 0 10px; letter-spacing: -.005em; }
+  .filtro-titulo small { font-family: var(--body); font-weight: 400; font-size: 12px; color: var(--ink-faint); margin-left: 8px; letter-spacing: 0; }
+  .filtro-nota { color: var(--ink-faint); font-size: 12.5px; line-height: 1.6; margin: 10px 0 0; }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill-group label {
+    margin: 0; padding: 7px 15px; font-size: 12.5px; cursor: pointer; color: var(--ink-soft); font-weight: 500;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); transition: all .15s ease; user-select: none;
+  }
+  .pill-group label:hover { border-color: var(--ink-soft); }
+  .pill-group label.active { background: var(--ink); border-color: var(--ink); color: var(--pill-ink); font-weight: 600; }
+  .filtro-etiquetas { margin-top: 24px; }
+  .tag-search {
+    width: 100%; max-width: 360px; box-sizing: border-box; padding: 9px 14px; margin-bottom: 10px; font-size: 13px; font-family: var(--body);
+    border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-2); color: var(--ink);
+  }
+  .filtros-footer { display: flex; justify-content: flex-end; align-items: center; gap: 22px; margin-top: 22px; }
+  .btn-limpiar { background: none; border: 0; padding: 8px 4px; font-size: 13.5px; color: var(--ink-soft); cursor: pointer; font-family: var(--body); }
+  .btn-limpiar:hover { color: var(--ink); text-decoration: underline; }
+  .btn-aplicar {
+    padding: 10px 26px; border-radius: 999px; border: 0; background: var(--ink); color: var(--pill-ink); font-size: 13.5px; font-weight: 600;
+    cursor: pointer; font-family: var(--body); transition: opacity .15s ease;
+  }
+  .btn-aplicar:hover { opacity: .9; }
+  @media (max-width: 1000px) { .filtros-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .filtros-grid { grid-template-columns: 1fr; } .filtros-footer { justify-content: space-between; } }
 
   /* ---------- Tables ---------- */
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -529,43 +556,41 @@
       <div class="panel-icon" id="iconFiltros"></div>
       <h2>Filtros</h2>
     </div>
-    <p class="help">El rango de fechas de la barra superior filtra el reporte de desempeño. El cross-tab de calificados es un corte del momento actual — solo usa fecha de creación si decides acotarlo, no fecha de cierre (un lead calificado, por definición, no está cerrado).</p>
-
-    <div class="row">
-      <div>
-        <label class="field-label">Filtrar desempeño por</label>
-        <div class="toggle-group" id="filterByToggle">
+    <div class="filtros-grid">
+      <div class="filtro-col">
+        <h3 class="filtro-titulo">Embudos<small>vacío = todos</small></h3>
+        <div class="chips" id="pipelineChecks"><span class="help">Cargando catálogo…</span></div>
+      </div>
+      <div class="filtro-col">
+        <h3 class="filtro-titulo">Asesores<small>vacío = todos</small></h3>
+        <div class="chips" id="agentChecks"></div>
+      </div>
+      <div class="filtro-col">
+        <h3 class="filtro-titulo">Desempeño por</h3>
+        <div class="pill-group" id="filterByToggle">
           <label class="active" data-value="created_at"><span>Fecha de creación</span></label>
           <label data-value="closed_at"><span>Fecha de cierre</span></label>
         </div>
+        <p class="filtro-nota">Creación: leads que nacieron en el rango.<br>Cierre: leads ganados o perdidos en el rango.</p>
+      </div>
+      <div class="filtro-col">
+        <h3 class="filtro-titulo">Calificados</h3>
+        <div class="pill-group" id="calificadosToggle">
+          <label class="active" data-value="actual" title="Ignora las fechas de arriba: es la foto completa del pipeline hoy."><span>Todos los de hoy</span></label>
+          <label data-value="periodo" title="Solo los leads que nacieron en el rango de fechas de arriba."><span>Creados en el periodo</span></label>
+        </div>
       </div>
     </div>
-    <p class="help" style="margin-top:10px;">
-      <b style="color:var(--ink-soft)">Fecha de creación:</b> leads que nacieron en ese rango, sin importar dónde terminaron. &nbsp;
-      <b style="color:var(--ink-soft)">Fecha de cierre:</b> leads que se ganaron o perdieron en ese rango, sin importar cuándo nacieron.
-    </p>
 
-    <div style="margin-top:16px;">
-      <label class="field-label">Embudos (vacío = todos)</label>
-      <div class="chips" id="pipelineChecks"><span class="help">Cargando catálogo…</span></div>
-    </div>
-    <div style="margin-top:16px;">
-      <label class="field-label">Agentes (vacío = todos)</label>
-      <div class="chips" id="agentChecks"></div>
-    </div>
-    <div style="margin-top:16px;">
-      <label class="field-label">Etiquetas (vacío = sin filtrar por etiqueta)</label>
+    <div class="filtro-col filtro-etiquetas">
+      <h3 class="filtro-titulo">Etiquetas<small>cuenta leads con al menos una</small></h3>
+      <input type="search" id="tagSearch" class="tag-search" placeholder="Buscar etiqueta..." autocomplete="off" aria-label="Buscar etiqueta">
       <div class="chips" id="tagChecks"></div>
-      <p class="help" style="margin-top:8px;">Filtro manual y opcional, aplica a los embudos que estés incluyendo arriba. Si marcas una o más, solo se cuentan los leads que tengan al menos una de esas etiquetas.</p>
     </div>
 
-    <div style="margin-top:18px;">
-      <label class="field-label">Calificados por embudo: ¿cuáles incluyo?</label>
-      <div class="toggle-group" id="calificadosToggle">
-        <label class="active" data-value="actual"><span>Todos los que hay ahora</span></label>
-        <label data-value="periodo"><span>Solo los creados en ese periodo</span></label>
-      </div>
-      <p class="help" style="margin-top:8px;">"Todos los que hay ahora" ignora las fechas de arriba — es la foto completa del pipeline hoy. "Solo los creados en ese periodo" lo limita a leads que nacieron en el rango de fechas que pusiste arriba.</p>
+    <div class="filtros-footer">
+      <button type="button" class="btn-limpiar" id="btnLimpiarFiltros">Limpiar filtros</button>
+      <button type="button" class="btn-aplicar" id="btnAplicarFiltros">Aplicar</button>
     </div>
 
   </div>
@@ -1023,6 +1048,24 @@ els.filterByToggle.addEventListener('click', (e) => {
 });
 
 els.btnExportarCalificados.addEventListener('click', descargarCsvCalificados);
+
+// Buscador de etiquetas, "Limpiar filtros" y "Aplicar" del panel de filtros.
+const sinAcentos = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+document.getElementById('tagSearch').addEventListener('input', (e) => {
+  const q = sinAcentos(e.target.value.trim());
+  els.tagChecks.querySelectorAll('label.chip').forEach(l => { l.style.display = !q || sinAcentos(l.textContent).includes(q) ? '' : 'none'; });
+});
+document.getElementById('btnLimpiarFiltros').addEventListener('click', () => {
+  document.querySelectorAll('.pipelineCheck, .agentCheck, .tagCheck').forEach(c => { c.checked = false; });
+  filterBy = 'created_at'; calificadosMode = 'actual';
+  [[els.filterByToggle, 'created_at'], [els.calificadosToggle, 'actual']].forEach(([g, v]) => [...g.children].forEach(l => l.classList.toggle('active', l.dataset.value === v)));
+  const ts = document.getElementById('tagSearch'); ts.value = ''; ts.dispatchEvent(new Event('input'));
+  actualizarBadgeFiltros();
+});
+// Aplicar = cerrar el panel y generar el reporte con los filtros elegidos.
+document.getElementById('btnAplicarFiltros').addEventListener('click', () => {
+  if (els.btnGenerar.disabled) abrirFiltros(false); else els.btnGenerar.click();
+});
 
 els.calificadosEmbudoFiltro.addEventListener('change', () => {
   calificadosEmbudoFiltro = els.calificadosEmbudoFiltro.value;
