@@ -699,6 +699,21 @@
       <div class="help" id="respTimesNota" style="margin-top:10px;"></div>
       <details><summary>JSON crudo</summary><pre id="rawJsonRespTimes"></pre></details>
     </div>
+    <div class="panel" id="semanaPanel">
+      <div class="panel-head">
+        <div class="panel-icon" id="iconSemana"></div>
+        <div class="panel-title"><h2>Seguimiento en la primera semana</h2><p class="panel-sub">Todos los leads entrantes que se queden en la parte alta del embudo, requieren 5 toques en máximo 10 días. Eso ayuda a calificar y descalificar de forma efectiva.</p></div>
+      </div>
+      <p class="help"><b style="color:var(--ink-soft)">Objetivo: 5 seguimientos en máximo 10 días</b><br>Parámetro: solo aplica a los leads que se quedan en la parte alta del embudo, es decir, los que hoy están en Contactado/Frío o Respondió/Calificando y los que se descalificaron habiendo pasado por ahí sin llegar nunca a una etapa posterior (cotización, calificado, etc.). En Agentes de venta la parte alta incluye también Prospectar y Contactado. Cuenta cuántos días distintos se le volvió a escribir o llamar a cada lead durante sus primeros 10 días de vida. Un seguimiento es un día calendario distinto del día del primer contacto en el que un usuario (no un robot) envió al menos un mensaje saliente o hizo una llamada saliente; varios mensajes o llamadas el mismo día cuentan como uno. Los mensajes y llamadas se atribuyen por contacto (todos los contactos del lead) y por el propio lead. Se evalúa a todos los leads de la parte alta que ya cumplieron sus 10 días, incluidos los que se descalificaron dentro de ellos. No se evalúan los leads atendidos (con una llamada, nota o mensaje en la tarjeta) y descalificados el mismo día en que llegaron. Los que avanzaron más allá de Respondió/Calificando, se ganaron o nunca salieron de Leads entrantes quedan fuera. Audita los embudos Web Edu/DC, Talleres de venta, Agentes de venta y Campañas publicitarias y respeta los filtros de embudos, agentes y etiquetas.</p>
+      <div id="semanaStats"></div>
+      <div class="semana-grid" id="semanaGrid" hidden>
+        <div><h3>Seguimientos en los primeros 10 días</h3><div id="semanaBars"></div></div>
+        <div><h3>Cómo leerlo</h3><div class="semana-leer" id="semanaLeer"></div></div>
+      </div>
+      <div id="semanaAsesorTabla"></div>
+      <div id="semanaTabla"></div>
+      <details><summary>JSON crudo</summary><pre id="rawJsonSemana"></pre></details>
+    </div>
     <div class="panel" id="protocoloPanel">
       <div class="panel-head">
         <div class="panel-icon" id="iconProtocolo"></div>
@@ -714,21 +729,6 @@
       <div id="cotizacionTable"></div>
       <div class="help" id="protocoloNota" style="margin-top:10px;"></div>
       <details><summary>JSON crudo</summary><pre id="rawJsonProtocolo"></pre></details>
-    </div>
-    <div class="panel" id="semanaPanel">
-      <div class="panel-head">
-        <div class="panel-icon" id="iconSemana"></div>
-        <div class="panel-title"><h2>Seguimiento en la primera semana</h2><p class="panel-sub">Todos los leads entrantes que se queden en la parte alta del embudo, requieren 5 toques en máximo 10 días. Eso ayuda a calificar y descalificar de forma efectiva.</p></div>
-      </div>
-      <p class="help"><b style="color:var(--ink-soft)">Objetivo: 5 seguimientos en máximo 10 días</b><br>Parámetro: solo aplica a los leads que se quedan en la parte alta del embudo, es decir, los que hoy están en Contactado/Frío o Respondió/Calificando y los que se descalificaron habiendo pasado por ahí sin llegar nunca a una etapa posterior (cotización, calificado, etc.). En Agentes de venta la parte alta incluye también Prospectar y Contactado. Cuenta cuántos días distintos se le volvió a escribir o llamar a cada lead durante sus primeros 10 días de vida. Un seguimiento es un día calendario distinto del día del primer contacto en el que un usuario (no un robot) envió al menos un mensaje saliente o hizo una llamada saliente; varios mensajes o llamadas el mismo día cuentan como uno. Los mensajes y llamadas se atribuyen por contacto (todos los contactos del lead) y por el propio lead. Se evalúa a todos los leads de la parte alta que ya cumplieron sus 10 días, incluidos los que se descalificaron dentro de ellos. No se evalúan los leads atendidos (con una llamada, nota o mensaje en la tarjeta) y descalificados el mismo día en que llegaron. Los que avanzaron más allá de Respondió/Calificando, se ganaron o nunca salieron de Leads entrantes quedan fuera. Audita los embudos Web Edu/DC, Talleres de venta, Agentes de venta y Campañas publicitarias y respeta los filtros de embudos, agentes y etiquetas.</p>
-      <div id="semanaStats"></div>
-      <div class="semana-grid" id="semanaGrid" hidden>
-        <div><h3>Seguimientos en los primeros 10 días</h3><div id="semanaBars"></div></div>
-        <div><h3>Cómo leerlo</h3><div class="semana-leer" id="semanaLeer"></div></div>
-      </div>
-      <div id="semanaAsesorTabla"></div>
-      <div id="semanaTabla"></div>
-      <details><summary>JSON crudo</summary><pre id="rawJsonSemana"></pre></details>
     </div>
     <div class="panel">
       <div class="panel-head">
