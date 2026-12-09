@@ -405,6 +405,15 @@
   .semana-toolbar .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.10); }
   .semana-toolbar .export-btn { margin-left: auto; }
   @media (max-width: 760px) { .semana-grid { grid-template-columns: 1fr; } .sem-bar { grid-template-columns: 100px 1fr 36px; } }
+  .semana-count { font-size: 13px; color: var(--ink-soft); }
+  th .th-filtro { display: block; margin-top: 5px; max-width: 150px; font: 500 11.5px var(--body); color: var(--ink-soft); background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 3px 6px; cursor: pointer; }
+  th .th-filtro:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .descal-box { margin-top: 30px; }
+  .descal-chips { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 14px; }
+  .descal-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12.5px; color: var(--ink-soft); }
+  .descal-chip b { font-family: var(--mono); color: var(--ink); }
+  td.notas-desc { max-width: 360px; font-size: 12.5px; color: var(--ink-soft); white-space: normal; line-height: 1.4; }
+  td.notas-desc.vacia { color: var(--ink-faint); }
   .res-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
   .res-tag.incumple { color: var(--c-loss); background: rgba(182, 85, 47, .14); }
   .res-tag.cumple { color: var(--c-positive); background: rgba(21, 128, 61, .14); }
@@ -702,16 +711,17 @@
     <div class="panel" id="semanaPanel">
       <div class="panel-head">
         <div class="panel-icon" id="iconSemana"></div>
-        <div class="panel-title"><h2>Seguimiento en la primera semana</h2><p class="panel-sub">Todos los leads entrantes que se queden en la parte alta del embudo, requieren 5 toques en máximo 10 días. Eso ayuda a calificar y descalificar de forma efectiva.</p></div>
+        <div class="panel-title"><h2>Seguimiento en la primera semana</h2><p class="panel-sub">Todos los leads entrantes que se queden en la parte alta del embudo, requieren 5 toques en máximo 10 días hábiles, en horario de trabajo. Eso ayuda a calificar y descalificar de forma efectiva.</p></div>
       </div>
-      <p class="help"><b style="color:var(--ink-soft)">Objetivo: 5 seguimientos en máximo 10 días</b><br>Parámetro: solo aplica a los leads que se quedan en la parte alta del embudo, es decir, los que hoy están en Contactado/Frío o Respondió/Calificando y los que se descalificaron habiendo pasado por ahí sin llegar nunca a una etapa posterior (cotización, calificado, etc.). En Agentes de venta la parte alta incluye también Prospectar y Contactado. Cuenta cuántos días distintos se le volvió a escribir o llamar a cada lead durante sus primeros 10 días de vida. Un seguimiento es un día calendario distinto del día del primer contacto en el que un usuario (no un robot) envió al menos un mensaje saliente o hizo una llamada saliente; varios mensajes o llamadas el mismo día cuentan como uno. Los mensajes y llamadas se atribuyen por contacto (todos los contactos del lead) y por el propio lead. Se evalúa a todos los leads de la parte alta que ya cumplieron sus 10 días, incluidos los que se descalificaron dentro de ellos. No se evalúan los leads atendidos (con una llamada, nota o mensaje en la tarjeta) y descalificados el mismo día en que llegaron. Los que avanzaron más allá de Respondió/Calificando, se ganaron o nunca salieron de Leads entrantes quedan fuera. Audita los embudos Web Edu/DC, Talleres de venta, Agentes de venta y Campañas publicitarias y respeta los filtros de embudos, agentes y etiquetas.</p>
+      <p class="help"><b style="color:var(--ink-soft)">Objetivo: 5 toques en máximo 10 días hábiles</b><br>Parámetro: solo aplica a los leads que se quedan en la parte alta del embudo, es decir, los que hoy están en Contactado/Frío o Respondió/Calificando y los que se descalificaron habiendo pasado por ahí sin llegar nunca a una etapa posterior (cotización, calificado, etc.). En Agentes de venta la parte alta incluye también Prospectar y Contactado. Los 10 días hábiles se miden en horario de trabajo (lunes a viernes de 9:00 a 18:00, sin días festivos oficiales: 10 jornadas de 9 h desde que se creó el lead), igual que en el protocolo de seguimiento. Un toque (seguimiento) es un día calendario distinto del día del primer contacto, dentro de esa ventana, en el que un usuario envió al menos un mensaje saliente o hizo una llamada saliente; también cuentan los mensajes que el asesor manda desde su teléfono con WhatsApp Lite. Varios mensajes o llamadas el mismo día cuentan como uno. Se evalúa a los leads que ya cumplieron sus 10 días hábiles, incluidos los que se descalificaron dentro de ellos. Quedan fuera de la regla y van en una lista aparte, con su número de toques y sus Notas de descalificación, los leads descalificados por <em>Proyecto en standby</em> o <em>Baja calidad/No buscaba el servicio</em>. Los descalificados por <em>No ofrecemos el servicio</em> no se consideran. Los demás descalificados (Sin respuesta, Sin presupuesto, sin motivo, etc.) sí se evalúan con los toques que recibieron. Tampoco se evalúa a los leads atendidos (con una llamada, nota o mensaje en la tarjeta) y descalificados el mismo día en que llegaron. Los que avanzaron más allá de Respondió/Calificando, se ganaron o nunca salieron de Leads entrantes quedan fuera. Audita los embudos Web Edu/DC, Talleres de venta, Agentes de venta y Campañas publicitarias y respeta los filtros de embudos, agentes y etiquetas.</p>
       <div id="semanaStats"></div>
       <div class="semana-grid" id="semanaGrid" hidden>
-        <div><h3>Seguimientos en los primeros 10 días</h3><div id="semanaBars"></div></div>
+        <div><h3>Toques en los primeros 10 días hábiles</h3><div id="semanaBars"></div></div>
         <div><h3>Cómo leerlo</h3><div class="semana-leer" id="semanaLeer"></div></div>
       </div>
       <div id="semanaAsesorTabla"></div>
       <div id="semanaTabla"></div>
+      <div id="semanaDescalTabla"></div>
       <details><summary>JSON crudo</summary><pre id="rawJsonSemana"></pre></details>
     </div>
     <div class="panel" id="protocoloPanel">
@@ -1010,6 +1020,7 @@ const els = {
   semanaBars: document.getElementById('semanaBars'),
   semanaLeer: document.getElementById('semanaLeer'),
   semanaTabla: document.getElementById('semanaTabla'),
+  semanaDescalTabla: document.getElementById('semanaDescalTabla'),
   semanaAsesorTabla: document.getElementById('semanaAsesorTabla'),
   rawJsonSemana: document.getElementById('rawJsonSemana'),
   protocoloNota: document.getElementById('protocoloNota'),
@@ -1206,7 +1217,7 @@ function soltarTurnoWebhook(carril) {
   if (siguiente) siguiente(); else e.enVuelo--;
 }
 
-async function callWebhook(body, carril = 'barrido') {
+async function callWebhookRaw(body, carril = 'barrido') {
   await tomarTurnoWebhook(carril);
   try {
     let ultimoMotivo = '';
@@ -1236,6 +1247,59 @@ async function callWebhook(body, carril = 'barrido') {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Memoria y caché de consultas (optimización de velocidad, dic-2026).
+//  - Memoria del reporte: dentro de UN reporte, dos tableros que piden exactamente lo mismo comparten
+//    una sola consulta a n8n (p. ej. leads por periodo en Ganados y en la comparativa). Se vacía en cada
+//    "Generar reporte". Cada tablero recibe su propia copia del resultado, así ninguno altera al otro.
+//  - Caché en el navegador: solo las consultas que lo piden con { cache: true } (comparativos de meses
+//    anteriores) y solo si el periodo termina antes del mes en curso. Dura 6 horas. Shift+clic en
+//    "Generar reporte" la ignora y recalcula todo.
+// ---------------------------------------------------------------------------
+const CACHE_PREFIJO = 'aristoteles-cache-v1:';
+const CACHE_TTL_MS = 6 * 3600 * 1000;
+let memoReporte = new Map();
+let sinCache = false;
+const cacheStats = { memoria: 0, disco: 0 };
+function reiniciarMemoReporte() { memoReporte = new Map(); cacheStats.memoria = 0; cacheStats.disco = 0; }
+const clonarDato = d => (typeof structuredClone === 'function' ? structuredClone(d) : JSON.parse(JSON.stringify(d)));
+function claveBody(v) {
+  if (Array.isArray(v)) return '[' + v.map(claveBody).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + claveBody(v[k])).join(',') + '}';
+  return JSON.stringify(v);
+}
+function inicioMesActual() { const h = new Date(); return fmt(new Date(h.getFullYear(), h.getMonth(), 1)); }
+function cacheLeer(k) {
+  try {
+    const t = localStorage.getItem(CACHE_PREFIJO + k);
+    if (!t) return null;
+    const o = JSON.parse(t);
+    if (!o || Date.now() - o.t > CACHE_TTL_MS) { localStorage.removeItem(CACHE_PREFIJO + k); return null; }
+    return o.d;
+  } catch (e) { return null; }
+}
+function cacheEscribir(k, d) {
+  try { localStorage.setItem(CACHE_PREFIJO + k, JSON.stringify({ t: Date.now(), d })); }
+  catch (e) { // sin espacio: se vacían solo las entradas propias y no se insiste
+    try { Object.keys(localStorage).filter(x => x.startsWith(CACHE_PREFIJO)).forEach(x => localStorage.removeItem(x)); } catch (e2) { /* nada */ }
+  }
+}
+function callWebhook(body, carril = 'barrido', opciones = {}) {
+  const k = claveBody(body);
+  const previa = memoReporte.get(k);
+  if (previa) { cacheStats.memoria++; return previa.then(clonarDato); }
+  const persistir = !!opciones.cache && !sinCache && !!body.date_to && body.date_to < inicioMesActual();
+  const p = (async () => {
+    if (persistir) { const g = cacheLeer(k); if (g) { cacheStats.disco++; return g; } }
+    const d = await callWebhookRaw(body, carril);
+    if (persistir) cacheEscribir(k, d);
+    return d;
+  })();
+  memoReporte.set(k, p);
+  p.catch(() => { if (memoReporte.get(k) === p) memoReporte.delete(k); });
+  return p.then(clonarDato);
+}
+
 function pct(n, total) { return total ? Math.round((n / total) * 100) + '%' : '0%'; }
 
 async function cargarCatalogo() {
@@ -1254,7 +1318,7 @@ async function cargarCatalogo() {
   }
 }
 
-els.btnGenerar.addEventListener('click', async () => {
+els.btnGenerar.addEventListener('click', async (ev) => {
   if (!els.dateFrom.value || !els.dateTo.value) {
     setStatus('Falta elegir el rango de fechas.', 'err');
     return;
@@ -1265,6 +1329,9 @@ els.btnGenerar.addEventListener('click', async () => {
   const useSnapshot = calificadosMode === 'actual';
 
   els.btnGenerar.disabled = true;
+  sinCache = !!(ev && ev.shiftKey);
+  reiniciarMemoReporte();
+  prepararPestanasPerezosas();
   abrirFiltros(false);
   setStatus('Generando reporte de desempeño, cross-tab de calificados, llamadas y tiempos de respuesta…', 'pending');
   els.resultsRow.style.display = 'none';
@@ -1327,17 +1394,22 @@ els.btnGenerar.addEventListener('click', async () => {
     // Actividad diaria va sola y antes que el resto: pagina cientos de mensajes y, en paralelo con los demás, Kommo responde 429
     setStatus('Tableros principales listos · cargando Actividad diaria…', 'pending');
     await cargarMensajesWa(filtrosSemestre, els.dateFrom.value, els.dateTo.value);
+    // Ventas (comparativos de 3 y 6 meses) e Iteraciones no se piden aquí: se cargan la primera vez que se abre su pestaña.
+    registrarPestanasPerezosas({
+      ventas: [
+        () => cargarComparativaParcial(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
+        () => cargarVentasSemestre(filtrosSemestre),
+        () => cargarLeadsEntrantesSemestre(filtrosSemestre),
+      ],
+      iteraciones: [() => cargarIteraciones(filtrosSemestre)],
+    });
     const tareas = [
-      cargarIteraciones(filtrosSemestre),
       cargarLeadsCampanas(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
       cargarGanados(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
       cargarLeadsVivos(filtrosSemestre),
       cargarProtocolo(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
       cargarSeguimientoSemanal(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
       cargarComparativaTiempos(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
-      cargarComparativaParcial(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
-      cargarVentasSemestre(filtrosSemestre),
-      cargarLeadsEntrantesSemestre(filtrosSemestre),
     ];
     let terminadas = 0;
     setStatus(`Tableros principales listos · cargando el resto (0/${tareas.length})…`, 'pending');
@@ -1346,7 +1418,8 @@ els.btnGenerar.addEventListener('click', async () => {
       if (terminadas < tareas.length) setStatus(`Tableros principales listos · cargando el resto (${terminadas}/${tareas.length})…`, 'pending');
     })));
 
-    setStatus(`Listo · ${perfPayload.total_leads_extraidos} leads · ${crossPayload.totales.leads_calificados} calificados · ${callsPayload.total_llamadas} llamadas`, 'ok');
+    setStatus(`Listo · ${perfPayload.total_leads_extraidos} leads · ${crossPayload.totales.leads_calificados} calificados · ${callsPayload.total_llamadas} llamadas` +
+      (cacheStats.disco ? ` · ${cacheStats.disco} comparativos tomados de caché (hasta 6 h; Shift+clic en Generar reporte para recalcular)` : ''), 'ok');
   } catch (err) {
     setStatus('No se pudo generar el reporte: ' + err.message, 'err');
     console.error(err);
@@ -1354,6 +1427,31 @@ els.btnGenerar.addEventListener('click', async () => {
     els.btnGenerar.disabled = false;
   }
 });
+
+/* ============================== Pestañas que cargan al abrirse (Ventas e Iteraciones) ============================== */
+let pestanasPerezosas = {}; // nombre de pestaña -> funciones pendientes de cargar
+function pestanaActivaNombre() {
+  const t = document.querySelector('#tabsBar [role="tab"][aria-selected="true"]');
+  return t ? t.dataset.tab : null;
+}
+function prepararPestanasPerezosas() {
+  pestanasPerezosas = {};
+  const aviso = '<div class="empty">Se cargará al terminar los tableros principales.</div>';
+  [els.comparativaParcialTable, els.ventasSemestreChart, els.leadsEntrantesSemestreChart,
+    document.getElementById('dmsTabla'), document.getElementById('incidenciasTabla')].forEach(el => { if (el) el.innerHTML = aviso; });
+  [els.comparativaParcialStats, els.ventasSemestreStats, els.leadsEntrantesSemestreStats].forEach(el => { if (el) el.innerHTML = ''; });
+}
+function registrarPestanasPerezosas(mapa) {
+  pestanasPerezosas = { ...mapa };
+  const activa = pestanaActivaNombre();
+  if (activa) cargarPestanaPendiente(activa);
+}
+function cargarPestanaPendiente(nombre) {
+  const fns = pestanasPerezosas[nombre];
+  if (!fns) return Promise.resolve();
+  delete pestanasPerezosas[nombre];
+  return Promise.all(fns.map(f => f()));
+}
 
 /* ============================== RENDER: Ganados del periodo (siempre por fecha de cierre) ============================== */
 // Ventas registradas = leads que hoy están en la etapa de cierre ganado (Leads ganados / Logrado con éxito /
@@ -1932,7 +2030,7 @@ async function fetchPeriodosPerformance(periodos, filterBy, filtros) {
       date_from: p.date_from, date_to: p.date_to,
       filter_by: filterBy,
       pipeline_ids: filtros.pipelineIds, agent_ids: filtros.agentIds, tag_ids: filtros.tagIds,
-    });
+    }, 'barrido', { cache: true });
     resultados.push({ ...p, payload: extractPayload(respuesta, 'por_embudo') });
   }
   return resultados;
@@ -2647,15 +2745,22 @@ function renderProtocoloEvaluados() {
 
 /* ============================== RENDER: Seguimiento en la primera semana ============================== */
 let semanaPayload = null;
-let semanaFiltro = 'sin';            // 'sin' | 'm3' | 'm5'
+let semanaFiltro = 'todos';          // filtro de la columna Seguimientos: 'todos' | '0'..'4' | '5+' | 'lt3' | 'lt5'
 let semanaPage = 1;
 let semanaOrden = { col: 'creado', dir: 'asc' };
 const SEMANA_PAGE_SIZE = 10;
 const SEMANA_FILTROS = {
-  sin: { texto: 'Sin seguimiento',          test: l => l.seguimientos === 0 },
-  m3:  { texto: 'Menos de 3 seguimientos',  test: l => l.seguimientos < 3 },
-  m5:  { texto: 'Menos de 5 seguimientos',  test: l => l.seguimientos < 5 },
+  todos: { texto: 'Todos',            test: () => true },
+  '0':   { texto: '0 (sin seguimiento)', test: l => l.seguimientos === 0 },
+  '1':   { texto: '1',                test: l => l.seguimientos === 1 },
+  '2':   { texto: '2',                test: l => l.seguimientos === 2 },
+  '3':   { texto: '3',                test: l => l.seguimientos === 3 },
+  '4':   { texto: '4',                test: l => l.seguimientos === 4 },
+  '5+':  { texto: '5 o más',          test: l => l.seguimientos >= 5 },
+  lt3:   { texto: 'Menos de 3',       test: l => l.seguimientos < 3 },
+  lt5:   { texto: 'Menos de 5',       test: l => l.seguimientos < 5 },
 };
+const SEMANA_FILTROS_ORDEN = ['todos', '0', '1', '2', '3', '4', '5+', 'lt3', 'lt5']; // las claves numéricas se reordenan solas en un objeto: el orden va aparte
 const SEMANA_COLUMNAS = {
   lead:        { titulo: 'ID lead',        valor: l => l.lead_id },
   embudo:      { titulo: 'Embudo',         valor: l => (l.embudo || '').toLowerCase() },
@@ -2671,6 +2776,7 @@ async function cargarSeguimientoSemanal(filtros, desde, hasta) {
   els.semanaStats.innerHTML = '';
   els.semanaGrid.hidden = true;
   els.semanaAsesorTabla.innerHTML = '';
+  els.semanaDescalTabla.innerHTML = '';
   els.semanaTabla.innerHTML = '<div class="empty loading"><span class="spinner" aria-hidden="true"></span>Cargando…</div>';
   try {
     const data = await callWebhook({
@@ -2683,14 +2789,14 @@ async function cargarSeguimientoSemanal(filtros, desde, hasta) {
     resumenDato('semana', payloadSem);
   } catch (err) {
     resumenDato('semana', { error: true });
-    els.semanaTabla.innerHTML = '<div class="empty">No se pudo cargar el seguimiento de los primeros 10 días: ' + escHtml(err.message) + '</div>';
+    els.semanaTabla.innerHTML = '<div class="empty">No se pudo cargar el seguimiento de los primeros 10 días hábiles: ' + escHtml(err.message) + '</div>';
     console.error(err);
   }
 }
 
 function renderSeguimientoSemanal(payload) {
   semanaPayload = payload;
-  semanaFiltro = 'sin'; semanaPage = 1; semanaOrden = { col: 'creado', dir: 'asc' };
+  semanaFiltro = 'todos'; semanaPage = 1; semanaOrden = { col: 'seguimientos', dir: 'asc' };
   const r = payload.resumen;
   const pctDe = n => r.evaluados ? fmtPct1((n / r.evaluados) * 100) + '% de los evaluados' : '—';
   els.semanaStats.innerHTML = '<div class="stats-row cuatro">' +
@@ -2709,15 +2815,19 @@ function renderSeguimientoSemanal(payload) {
   els.semanaBars.innerHTML = payload.distribucion.map(d =>
     '<div class="sem-bar' + (d.seguimientos === 0 ? ' cero' : '') + '"><span>' + d.etiqueta + (d.etiqueta === '1' ? ' seguimiento' : ' seguimientos') + '</span>' +
     '<div class="track"><div class="fill" style="width:' + (d.leads ? Math.max(1.5, (d.leads / max) * 100) : 0) + '%"></div></div><span class="n">' + d.leads + '</span></div>').join('');
+  const mismoDiaFuera = (r.descartados_mismo_dia || 0) - ((payload.descalificados_resumen && payload.descalificados_resumen.mismo_dia) || 0);
   els.semanaLeer.innerHTML =
-    '<p>Un lead con <b>0 seguimientos</b> recibió el primer mensaje y nadie le volvió a escribir ni llamar en sus primeros 10 días.</p>' +
-    '<p>Fuera de la evaluación: ' + r.fuera_parte_alta + ' leads no se quedaron en la parte alta (avanzaron a cotización o más, se ganaron o siguen en Leads entrantes); ' + r.aun_no_cumplen_semana + ' aún no cumplen sus 10 días.</p>' +
-    '<p>De los ' + r.evaluados + ' evaluados, ' + (r.descalificados_en_ventana || 0) + ' se descalificaron dentro de sus primeros 10 días.' +
-      (r.descartados_mismo_dia ? ' Aparte, ' + r.descartados_mismo_dia + ' se atendieron y descalificaron el mismo día: no cuentan.' : '') + '</p>';
+    '<p>Un lead con <b>0 seguimientos</b> recibió el primer mensaje y nadie le volvió a escribir ni llamar en sus primeros 10 días hábiles.</p>' +
+    '<p>Fuera de la evaluación: ' + r.fuera_parte_alta + ' leads no se quedaron en la parte alta (avanzaron a cotización o más, se ganaron o siguen en Leads entrantes); ' + r.aun_no_cumplen_semana + ' aún no cumplen sus 10 días hábiles.</p>' +
+    '<p>' + (r.descalificados_lista || 0) + ' se descalificaron por standby o baja calidad: van en la lista de abajo, aparte de la regla.' +
+      (r.descalificados_no_ofrecemos ? ' ' + r.descalificados_no_ofrecemos + ' por «No ofrecemos el servicio» no se consideran.' : '') +
+      (mismoDiaFuera > 0 ? ' Además, ' + mismoDiaFuera + ' se atendieron y descalificaron el mismo día: tampoco cuentan.' : '') + '</p>';
   els.semanaGrid.hidden = false;
   semanaAsesorOrden = { col: 'evaluados', dir: 'desc' };
   renderSemanaAsesor();
   renderSemanaTabla();
+  descalPage = 1; descalOrden = { col: 'descalificado', dir: 'desc' };
+  renderSemanaDescal();
 }
 
 /* ---- Desglose "Por asesor" del tablero Seguimiento en la primera semana ---- */
@@ -2824,7 +2934,10 @@ function renderSemanaTabla() {
     const c = SEMANA_COLUMNAS[k], activa = semanaOrden.col === k;
     const flecha = activa ? (semanaOrden.dir === 'asc' ? '▲' : '▼') : '↕';
     const aria = activa ? (semanaOrden.dir === 'asc' ? 'ascending' : 'descending') : 'none';
-    return `<th class="sortable${activa ? ' activa' : ''}${c.num ? ' num' : ''}" data-col="${k}" aria-sort="${aria}" tabindex="0" title="Clic o Enter para ordenar">${c.titulo}<span class="sort-ind">${flecha}</span></th>`;
+    const filtro = k === 'seguimientos'
+      ? `<select class="th-filtro" id="semanaFiltroSel" aria-label="Filtrar por número de seguimientos">${SEMANA_FILTROS_ORDEN.map(f => `<option value="${f}"${semanaFiltro === f ? ' selected' : ''}>${SEMANA_FILTROS[f].texto} (${cuenta(f)})</option>`).join('')}</select>`
+      : '';
+    return `<th class="sortable${activa ? ' activa' : ''}${c.num ? ' num' : ''}" data-col="${k}" aria-sort="${aria}" tabindex="0" title="Clic o Enter para ordenar">${c.titulo}<span class="sort-ind">${flecha}</span>${filtro}</th>`;
   };
   const rows = items.map(l => {
     const responsable = nombreAgente(l.responsible_user_id);
@@ -2842,7 +2955,7 @@ function renderSemanaTabla() {
   }).join('');
   els.semanaTabla.innerHTML = `
     <div class="semana-toolbar">
-      <div class="seg" role="group" aria-label="Filtro de seguimientos">${Object.keys(SEMANA_FILTROS).map(k => `<button type="button" data-filtro="${k}" aria-pressed="${semanaFiltro === k}">${SEMANA_FILTROS[k].texto}<span>${cuenta(k)}</span></button>`).join('')}</div>
+      <span class="semana-count">Leads evaluados · ${todos.length}${semanaFiltro !== 'todos' ? ` · mostrando ${total} con ${SEMANA_FILTROS[semanaFiltro].texto.toLowerCase()} seguimientos` : ''}</span>
       <button type="button" class="export-btn" id="semanaExport"><span class="ico-dl"></span><span>CSV</span></button>
     </div>
     ${total ? `<div class="table-scroll">
@@ -2859,7 +2972,11 @@ function renderSemanaTabla() {
         <button type="button" class="pager-btn" id="semanaNext" ${semanaPage >= totalPages ? 'disabled' : ''} aria-label="Siguiente">›</button>
       </div>
     </div>` : '<div class="empty">Ningún lead en este grupo.</div>'}`;
-  els.semanaTabla.querySelectorAll('[data-filtro]').forEach(b => b.addEventListener('click', () => { semanaFiltro = b.dataset.filtro; semanaPage = 1; renderSemanaTabla(); }));
+  const selFiltro = document.getElementById('semanaFiltroSel');
+  if (selFiltro) {
+    ['click', 'keydown', 'mousedown'].forEach(ev => selFiltro.addEventListener(ev, e => e.stopPropagation())); // no ordenar al usar el filtro
+    selFiltro.addEventListener('change', () => { semanaFiltro = selFiltro.value; semanaPage = 1; renderSemanaTabla(); const n = document.getElementById('semanaFiltroSel'); if (n) n.focus(); });
+  }
   els.semanaTabla.querySelectorAll('th.sortable').forEach(h => {
     const ordenar = conTeclado => {
       const k = h.dataset.col;
@@ -2875,6 +2992,121 @@ function renderSemanaTabla() {
   if (nx) nx.addEventListener('click', () => { semanaPage++; renderSemanaTabla(); });
   const bx = document.getElementById('semanaExport');
   if (bx) { paintIcon2(bx.querySelector('.ico-dl')); bx.addEventListener('click', descargarCsvSemana); }
+}
+
+/* ---- Lista aparte: descalificados por standby / baja calidad (no entran a la regla de 5 toques) ---- */
+let descalPage = 1;
+let descalOrden = { col: 'descalificado', dir: 'desc' };
+const DESCAL_COLUMNAS = {
+  lead:          { titulo: 'ID lead',        valor: l => l.lead_id },
+  embudo:        { titulo: 'Embudo',         valor: l => (l.embudo || '').toLowerCase() },
+  motivo:        { titulo: 'Motivo',         valor: l => (l.motivo || '').toLowerCase() },
+  resp:          { titulo: 'Responsable',    valor: l => nombreAgente(l.responsible_user_id).toLowerCase() },
+  creado:        { titulo: 'Creado',         valor: l => l.creado_ts, num: true },
+  descalificado: { titulo: 'Descalificado',  valor: l => l.descalificado_ts, num: true },
+  seguimientos:  { titulo: 'Seguimientos',   valor: l => l.seguimientos, num: true },
+  notas:         { titulo: 'Notas de descalificación', valor: l => (l.notas_descalificacion || '').toLowerCase(), sinOrden: true },
+};
+function descalListaActual() {
+  const { col, dir } = descalOrden;
+  const f = dir === 'asc' ? 1 : -1, valor = DESCAL_COLUMNAS[col].valor;
+  return [...((semanaPayload && semanaPayload.descalificados) || [])].sort((a, b) => {
+    const x = valor(a), y = valor(b);
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    const c = x < y ? -1 : x > y ? 1 : 0;
+    return c !== 0 ? c * f : a.lead_id - b.lead_id;
+  });
+}
+function recortar(t, n) { t = String(t || ''); return t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t; }
+function renderSemanaDescal() {
+  const cont = els.semanaDescalTabla;
+  const res = semanaPayload && semanaPayload.descalificados_resumen;
+  const todos = (semanaPayload && semanaPayload.descalificados) || [];
+  if (!res || !todos.length) {
+    cont.innerHTML = '<div class="descal-box"><h3 style="font-family:var(--display); font-size:13px; color:var(--ink-soft); font-weight:600; margin:0 0 8px;">Descalificados fuera de la regla (standby y baja calidad)</h3><div class="empty">Ningún lead descalificado por standby o baja calidad en este periodo.</div></div>';
+    return;
+  }
+  const lista = descalListaActual();
+  const total = lista.length;
+  const totalPages = Math.max(1, Math.ceil(total / SEMANA_PAGE_SIZE));
+  if (descalPage > totalPages) descalPage = totalPages;
+  const items = lista.slice((descalPage - 1) * SEMANA_PAGE_SIZE, descalPage * SEMANA_PAGE_SIZE);
+  const th = k => {
+    const c = DESCAL_COLUMNAS[k], activa = descalOrden.col === k;
+    if (c.sinOrden) return `<th>${c.titulo}</th>`;
+    const flecha = activa ? (descalOrden.dir === 'asc' ? '▲' : '▼') : '↕';
+    const aria = activa ? (descalOrden.dir === 'asc' ? 'ascending' : 'descending') : 'none';
+    return `<th class="sortable${activa ? ' activa' : ''}${c.num ? ' num' : ''}" data-col="${k}" aria-sort="${aria}" tabindex="0" title="Clic o Enter para ordenar">${c.titulo}<span class="sort-ind">${flecha}</span></th>`;
+  };
+  const rows = items.map(l => {
+    const responsable = nombreAgente(l.responsible_user_id);
+    const notas = l.notas_descalificacion;
+    return `
+    <tr>
+      <td>${leadLinkHtml(l.lead_id, String(l.lead_id))}</td>
+      <td>${embudoPillHtml(l.embudo)}</td>
+      <td>${escHtml(l.motivo || '—')}</td>
+      <td class="nw"><span class="person-cell">${avatarHtml(responsable)}${escHtml(responsable)}</span></td>
+      <td class="num nw">${fmtFechaHoraMx(l.creado_ts)}</td>
+      <td class="num nw">${fmtFechaHoraMx(l.descalificado_ts)}</td>
+      <td class="num"><span class="numval">${l.seguimientos}</span></td>
+      <td class="notas-desc${notas ? '' : ' vacia'}"${notas ? ` title="${escHtml(notas)}"` : ''}>${notas ? escHtml(recortar(notas, 160)) : '—'}</td>
+    </tr>`;
+  }).join('');
+  const chipsToques = res.distribucion.map(d => `<span class="descal-chip">${d.etiqueta} ${d.etiqueta === '1' ? 'toque' : 'toques'} <b>${d.leads}</b></span>`).join('');
+  const chipsMotivo = (res.por_motivo || []).map(m => `<span class="descal-chip">${escHtml(m.motivo)} <b>${m.leads}</b></span>`).join('');
+  cont.innerHTML = `
+    <div class="descal-box">
+    <h3 style="font-family:var(--display); font-size:13px; color:var(--ink-soft); font-weight:600; margin:0 0 4px;">Descalificados fuera de la regla (standby y baja calidad)</h3>
+    <p class="help" style="margin:0 0 12px;">No entran a la regla de 5 toques. Resumen: <b>${res.total}</b> ${res.total === 1 ? 'lead' : 'leads'} con un promedio de <b>${res.promedio_seguimientos == null ? '—' : res.promedio_seguimientos.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b> toques; ${res.con_notas} de ${res.total} tienen Notas de descalificación${res.con_notas ? '' : ' (el campo está vacío en estos leads)'}.</p>
+    <div class="descal-chips" aria-label="Resumen de toques">${chipsToques}</div>
+    <div class="descal-chips" aria-label="Resumen por motivo">${chipsMotivo}</div>
+    <div class="semana-toolbar"><button type="button" class="export-btn" id="descalExport"><span class="ico-dl"></span><span>CSV</span></button></div>
+    <div class="table-scroll">
+    <table>
+      <thead><tr>${Object.keys(DESCAL_COLUMNAS).map(th).join('')}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    </div>
+    <div class="pager">
+      <span class="pager-info">Mostrando ${items.length} de ${total} leads</span>
+      <div class="pager-controls">
+        <button type="button" class="pager-btn" id="descalPrev" ${descalPage <= 1 ? 'disabled' : ''} aria-label="Anterior">‹</button>
+        <span class="pager-page">${descalPage}</span>
+        <button type="button" class="pager-btn" id="descalNext" ${descalPage >= totalPages ? 'disabled' : ''} aria-label="Siguiente">›</button>
+      </div>
+    </div>
+    </div>`;
+  cont.querySelectorAll('th.sortable').forEach(h => {
+    const ordenar = conTeclado => {
+      const k = h.dataset.col;
+      descalOrden = { col: k, dir: descalOrden.col === k ? (descalOrden.dir === 'asc' ? 'desc' : 'asc') : (DESCAL_COLUMNAS[k].num ? 'desc' : 'asc') };
+      descalPage = 1; renderSemanaDescal();
+      if (conTeclado) { const nuevo = cont.querySelector('th[data-col="' + k + '"]'); if (nuevo) nuevo.focus(); }
+    };
+    h.addEventListener('click', () => ordenar(false));
+    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ordenar(true); } });
+  });
+  const pv = document.getElementById('descalPrev'), nx = document.getElementById('descalNext');
+  if (pv) pv.addEventListener('click', () => { descalPage--; renderSemanaDescal(); });
+  if (nx) nx.addEventListener('click', () => { descalPage++; renderSemanaDescal(); });
+  const bx = document.getElementById('descalExport');
+  if (bx) { paintIcon2(bx.querySelector('.ico-dl')); bx.addEventListener('click', descargarCsvDescal); }
+}
+function descargarCsvDescal() {
+  const lista = descalListaActual();
+  if (!lista.length) return;
+  const filas = [['ID lead', 'Enlace Kommo', 'Embudo', 'Motivo', 'Responsable', 'Creado', 'Descalificado', 'Seguimientos', 'Notas de descalificación']];
+  lista.forEach(l => filas.push([l.lead_id, kommoLeadUrl(l.lead_id), l.embudo, l.motivo || '', nombreAgente(l.responsible_user_id), fmtFechaHoraAnio(l.creado_ts), fmtFechaHoraAnio(l.descalificado_ts), l.seguimientos, l.notas_descalificacion || '']));
+  const csv = filas.map(f => f.map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const per = semanaPayload.periodo ? semanaPayload.periodo.from + '_a_' + semanaPayload.periodo.to : 'actual';
+  a.href = url; a.download = 'seguimiento_descalificados_standby_baja_calidad_' + per + '.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
 }
 
 function descargarCsvSemana() {
@@ -2940,7 +3172,7 @@ async function cargarComparativaTiempos(filtros, desde, hasta) {
   try {
     const datos = [];
     for (const p of periodosAnteriores(desde, hasta)) { // uno a la vez: no saturar el webhook
-      const data = await callWebhook({ type: 'leads', view: 'response_times', date_from: p.desde, date_to: p.hasta, pipeline_ids: filtros.pipelineIds });
+      const data = await callWebhook({ type: 'leads', view: 'response_times', date_from: p.desde, date_to: p.hasta, pipeline_ids: filtros.pipelineIds }, 'barrido', { cache: true });
       datos.push({ ...p, ...resumenTiempos(extractPayload(data, 'por_embudo')) });
     }
     respTimesComparativa = datos;
@@ -3515,7 +3747,7 @@ function pintarSemaforo() {
 
   // 4) Número de seguimientos: promedio por lead evaluado (Seguimiento en la primera semana)
   const ventana = (RES.semana && RES.semana.ventana_dias) || 10;
-  const reglaS = 'Verde: 5 seguimientos o más · Naranja: 4 · Rojo: 3 o menos (en los primeros ' + ventana + ' días del lead)';
+  const reglaS = 'Verde: 5 seguimientos o más · Naranja: 4 · Rojo: 3 o menos (en los primeros ' + ventana + ' días hábiles del lead)';
   const sm = RES.semana;
   if (!sm) tarjetas.push(semCargando('Número de seguimientos', reglaS, 'ejecucion', 'semanaPanel'));
   else if (sm.error) tarjetas.push(semCargando('Número de seguimientos', reglaS, 'ejecucion', 'semanaPanel', 'No se pudo cargar el tablero.'));
@@ -3527,7 +3759,7 @@ function pintarSemaforo() {
       tarjetas.push(semCard({
         nombre: 'Número de seguimientos', nivel: nivelMayor(prom, U.seguimientos.verde, U.seguimientos.naranja),
         valor: prom.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '<small>por lead</small>',
-        detalle: 'Promedio sobre ' + nMx(leads.length) + ' leads evaluados en sus primeros ' + ventana + ' días (mensajes o llamadas en días distintos).',
+        detalle: 'Promedio sobre ' + nMx(leads.length) + ' leads evaluados en sus primeros ' + ventana + ' días hábiles (mensajes o llamadas en días distintos).',
         regla: reglaS, tab: 'ejecucion', panel: 'semanaPanel',
       }));
     }
@@ -3578,8 +3810,8 @@ function pintarParaAtender() {
     const p = ev ? (n / ev) * 100 : 0;
     itemSemana = {
       nivel: !n ? 'verde' : (p >= 25 ? 'rojo' : 'naranja'), ico: n ? '!' : '✓',
-      tit: n ? nMx(n) + (n === 1 ? ' lead sin seguimiento en sus primeros ' : ' leads sin seguimiento en sus primeros ') + vd + ' días' : 'Todos los leads tuvieron seguimiento',
-      sub: ev ? (n ? 'Recibieron el primer mensaje y nadie les volvió a escribir ni llamar en ' + vd + ' días (' + fmtPct1(p) + '% de ' + nMx(ev) + ' evaluados)' : nMx(ev) + ' leads evaluados con al menos un seguimiento') : 'Sin leads evaluados en este periodo',
+      tit: n ? nMx(n) + (n === 1 ? ' lead sin seguimiento en sus primeros ' : ' leads sin seguimiento en sus primeros ') + vd + ' días hábiles' : 'Todos los leads tuvieron seguimiento',
+      sub: ev ? (n ? 'Recibieron el primer mensaje y nadie les volvió a escribir ni llamar en ' + vd + ' días hábiles (' + fmtPct1(p) + '% de ' + nMx(ev) + ' evaluados)' : nMx(ev) + ' leads evaluados con al menos un seguimiento') : 'Sin leads evaluados en este periodo',
       tab: 'ejecucion', panel: 'semanaPanel',
     };
   }
@@ -3670,6 +3902,7 @@ paintIcon('iconResumenConv', 'layers', 'var(--ink-soft)');
     });
     // Si el usuario venía muy abajo en la pestaña anterior, vuelve al inicio de la nueva.
     if (barra.getBoundingClientRect().top < 0) barra.scrollIntoView({ block: 'start' });
+    cargarPestanaPendiente(nombre); // Ventas e Iteraciones piden sus datos la primera vez que se abren
   }
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => activar(t.dataset.tab));
